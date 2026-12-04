@@ -46,6 +46,7 @@ export {
   Textarea,
   type TextareaProps,
 } from './components/Field';
+export { InlineInput, type InlineInputProps } from './components/InlineInput';
 export type {
   InputComboboxProps,
   MultipleInputComboboxProps,

@@ -148,6 +148,64 @@
     }
   }
 
+  /* Inline input ---------------------------------------------------------- */
+
+  .tk-inline-input {
+    display: inline-grid;
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .tk-inline-input-value,
+  .tk-inline-input-editor {
+    display: block;
+    min-width: 1ch;
+    min-height: 1lh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--tk-radius);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    word-spacing: inherit;
+    text-align: inherit;
+    text-indent: inherit;
+    text-transform: inherit;
+    white-space: pre-wrap;
+    text-wrap-style: inherit;
+    overflow-wrap: anywhere;
+  }
+
+  .tk-inline-input-value {
+    cursor: text;
+    touch-action: manipulation;
+
+    .tk-inline-input[data-editing] > & {
+      visibility: hidden;
+    }
+  }
+
+  /* The hidden text keeps the editor sized to its line breaks as it grows. */
+  .tk-inline-input-editor {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    resize: none;
+    background: color-mix(in oklab, var(--tk-fg) 5%, transparent);
+    outline: var(--tk-border-width) solid var(--tk-border-strong);
+    outline-offset: 2px;
+
+    &::placeholder {
+      color: inherit;
+      opacity: 1;
+    }
+  }
+
   /* Field ----------------------------------------------------------------- */
 
   .tk-field {
