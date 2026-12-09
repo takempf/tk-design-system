@@ -1,31 +1,12 @@
 /*
-  tk-design-system stylesheet. Cascade layers keep every rule here below your own
-  unlayered CSS, so overriding a token or a component never needs !important.
-
-    tk.reset       element defaults
-    tk.tokens      the base theme, on :root and every [data-tk-theme]
-    tk.base        view transitions and small utilities
-    tk.components  one class per part: .tk-button, .tk-list-item, …
-    tk.themes      bundled themes: token overrides first, then anything a
-                   theme wants to restyle beyond tokens (it wins over the above)
-    tk.utilities   text classes: .tk-type-*, .tk-ink-*, … (they win over all of it)
+  tk-design-system stylesheet: core.css (the cascade layers, the base theme, every
+  component and the utilities) and every bundled theme, for an app that switches
+  between them. An app that wears one theme imports core.css, then
+  themes/<name>.css after it, and ships no other theme's rules.
 */
-@layer tk.reset, tk.tokens, tk.base, tk.components, tk.themes, tk.utilities;
-
-@import './styles/reset.css';
-@import './styles/tokens.css';
+@import './core.css';
 @import './themes/grove.css';
 @import './themes/bureau.css';
 @import './themes/paper.css';
 @import './themes/lounge.css';
 @import './themes/dancheong.css';
-@import './styles/motion.css';
-@import './styles/components/controls.css';
-@import './styles/components/popups.css';
-@import './styles/components/surfaces.css';
-@import './styles/components/navigation.css';
-@import './styles/components/loading.css';
-@import './styles/components/image.css';
-@import './styles/components/code.css';
-@import './styles/components/prose.css';
-@import './styles/type.css';

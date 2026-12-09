@@ -1,5 +1,14 @@
+import { readdirSync } from 'node:fs';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
+
+// Every bundled theme also ships alone, as dist/themes/<name>.css, for an app
+// that wears one theme over core.css.
+const themes = Object.fromEntries(
+  readdirSync('src/themes')
+    .filter((file) => file.endsWith('.css'))
+    .map((file) => [`themes/${file.slice(0, -'.css'.length)}`, `src/themes/${file}`]),
+);
 
 // The library build: one ES module per source file, stylesheets per entry,
 // dependencies external.
@@ -20,6 +29,8 @@ export default defineConfig({
         motion: 'src/motion/index.ts',
         scenery: 'src/scenery/index.ts',
         styles: 'src/styles.css',
+        core: 'src/core.css',
+        ...themes,
       },
       formats: ['es'],
     },
