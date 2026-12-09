@@ -1,0 +1,13 @@
+/*
+  Noto Sans KR, the Hangul half of --tk-font-fallback. Fontsource splits it into
+  about 120 unicode-range subsets, so a page downloads only the syllables it
+  shows, but declaring them all is some 80 KB of CSS: more than every other face
+  together. That is why it stands apart from fonts.css.
+
+  Import it next to fonts.css for Korean in the bundled face from the first
+  paint, load it after the page is up to keep that CSS off the first paint
+  (Korean shows in the system's face until it arrives), or leave it out: the
+  stacks name it, but a family with no faces is skipped, so Hangul falls through
+  to the system's Korean font.
+*/
+@import '@fontsource-variable/noto-sans-kr';

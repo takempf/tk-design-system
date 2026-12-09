@@ -1,8 +1,8 @@
 /*
   Every face the bundled themes name, all from Fontsource but Geist Serif, which
   ships here (fonts/geist-serif). Import once, next to styles.css. The width-axis builds matter: labels narrow Archivo and Instrument
-  Sans with font-stretch. Korean and emoji load only when a page uses them
-  (unicode-range).
+  Sans with font-stretch. Emoji load only when a page uses them (unicode-range).
+  Korean is in fonts-kr.css, apart: see there.
 */
 @import '@fontsource-variable/geist';
 @import '@fontsource-variable/geist/wght-italic.css';
@@ -11,7 +11,6 @@
 @import '@fontsource-variable/instrument-sans/wdth.css';
 @import '@fontsource-variable/newsreader/opsz.css';
 @import '@fontsource-variable/newsreader/opsz-italic.css';
-@import '@fontsource-variable/noto-sans-kr';
 
 /*
   Emoji come from Fontsource's whole Noto Color Emoji, not its split subsets

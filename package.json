@@ -28,6 +28,7 @@
     "./core.css": "./dist/core.css",
     "./themes/*.css": "./dist/themes/*.css",
     "./fonts.css": "./src/fonts.css",
+    "./fonts-kr.css": "./src/fonts-kr.css",
     "./logo.svg": "./src/icons/logo.svg",
     "./source/*": "./src/*"
   },
