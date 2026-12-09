@@ -6,7 +6,7 @@ view-transition motion and dithered WebGL "trapper keeper" scenery. Grown out of
 ```sh
 npm install
 npm run dev        # the playground — http://localhost:5180
-npm run build      # the library → dist/ (ES modules, styles.css, .d.ts)
+npm run build      # the library → dist/ (an ES module per source file, the stylesheets, .d.ts)
 npm run check      # biome
 npm run typecheck
 ```
@@ -18,8 +18,9 @@ npm install ../tk-design-system        # or a git URL; run `npm run build` in he
 ```
 
 ```tsx
-import 'tk-design-system/fonts.css';   // the faces the themes name
-import 'tk-design-system/styles.css';
+import 'tk-design-system/fonts.css';      // the faces the themes name
+import 'tk-design-system/fonts-kr.css';   // optional: Korean in the bundled face
+import 'tk-design-system/styles.css';     // every theme; or core.css + themes/grove.css
 import { Theme, SceneryBackdrop, Button, Select } from 'tk-design-system';
 
 export function App() {
@@ -35,12 +36,21 @@ export function App() {
 Peer dependencies are React and React DOM 19. Base UI, zustand and the Fontsource
 packages come with the package, and so does Geist Serif.
 
+**What an app ships.** `dist/` keeps one ES module per source file, and only the
+stylesheets have side effects, so an app's bundler puts each component in the chunk
+that uses it and leaves out the ones nothing imports. `styles.css` carries every theme,
+for an app that switches between them; an app that wears one imports `core.css`, then
+`themes/<name>.css`, and ships no other theme's rules. Korean is `fonts-kr.css`, apart
+from `fonts.css`: its faces are some 80 KB of CSS, more than the rest together. Import it
+with `fonts.css` for Hangul in Noto Sans KR from the first paint, load it once the page is
+up to keep that CSS off the first paint, or leave it out for the system's Korean face.
+
 **Type.** Every face is a variable font: Geist and Geist Mono (base), Archivo
 (labels — its width axis runs 62–125%, narrowed with `--tk-type-label-stretch`), Instrument
 Sans (Grove, also width-variable), Newsreader (Paper display), with Noto Sans KR and Noto
 Color Emoji as the shared `--tk-font-fallback`. All come from Fontsource but Geist Serif,
 which ships in `src/fonts` under its OFL license. Stacks end only in a generic family, so
-nothing depends on what the OS has installed. Narrowing is always `font-stretch` on a
+with `fonts-kr.css` loaded nothing depends on what the OS has installed. Narrowing is always `font-stretch` on a
 width axis: `--tk-type-label-stretch` for labels, `--tk-display-stretch` for headings.
 
 **Serif.** For reading — a story, dialogue, long prose — the `.tk-serif` text style sets

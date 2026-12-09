@@ -50,8 +50,9 @@ const palette = [
 const inks = ['ink-0', 'ink-1', 'ink-2', 'ink-3', 'ink-4', 'ember'] as const;
 
 const setup = `// main.tsx
-import 'tk-design-system/fonts.css';   // optional: the faces the themes name
-import 'tk-design-system/styles.css';
+import 'tk-design-system/fonts.css';      // optional: the faces the themes name
+import 'tk-design-system/fonts-kr.css';   // optional: Korean in the bundled face
+import 'tk-design-system/styles.css';     // every theme; or core.css + themes/grove.css
 import { Theme, SceneryBackdrop, Button } from 'tk-design-system';
 
 <Theme scope="document" name="grove">
