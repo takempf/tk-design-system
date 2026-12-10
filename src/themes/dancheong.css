@@ -60,49 +60,53 @@
     --tk-overlay: color-mix(in oklab, light-dark(#1e2329, #050708) 38%, transparent);
 
     /* The page is ruled like a painter's layout, and held still while it
-       scrolls. Dots stand on the lines of body text (--tk-space-6), every
-       other one, so each column sits half a line below the last and they
+       scrolls. Dots stand on every other line of body text (--tk-space-12),
+       in a checkerboard, so each column sits a step below the last and they
        run in 45° diagonals. Along each diagonal a pigment comes round every
        fourth dot, verdigris, vermilion, ochre, azurite, as the bands go on a
        rafter end. Every tile starts at the page's centre line, so the grid
        sits square under centred content. */
+    --_dot-step: var(--tk-space-12);
+    /* The pigments' tile, 16 by 8 steps, starting at the centre line. */
+    --_dot-tile:
+      calc(50% + 8 * var(--_dot-step)) 0 / calc(16 * var(--_dot-step)) calc(8 * var(--_dot-step));
     --tk-bg-pattern:
       radial-gradient(
-        circle at calc(0.5 * var(--tk-space-6)) calc(0.5 * var(--tk-space-6)),
+        circle at calc(0.5 * var(--_dot-step)) calc(0.5 * var(--_dot-step)),
         color-mix(in oklab, var(--tk-teal) 50%, var(--tk-bg)) 1.1px,
         transparent 1.6px
       )
-      calc(50% + 8 * var(--tk-space-6)) 0 / calc(16 * var(--tk-space-6)) calc(8 * var(--tk-space-6)),
+      var(--_dot-tile),
       radial-gradient(
-        circle at calc(4.5 * var(--tk-space-6)) calc(4.5 * var(--tk-space-6)),
+        circle at calc(4.5 * var(--_dot-step)) calc(4.5 * var(--_dot-step)),
         color-mix(in oklab, var(--tk-accent-2) 50%, var(--tk-bg)) 1.1px,
         transparent 1.6px
       )
-      calc(50% + 8 * var(--tk-space-6)) 0 / calc(16 * var(--tk-space-6)) calc(8 * var(--tk-space-6)),
+      var(--_dot-tile),
       radial-gradient(
-        circle at calc(8.5 * var(--tk-space-6)) calc(0.5 * var(--tk-space-6)),
+        circle at calc(8.5 * var(--_dot-step)) calc(0.5 * var(--_dot-step)),
         color-mix(in oklab, var(--tk-yellow) 50%, var(--tk-bg)) 1.1px,
         transparent 1.6px
       )
-      calc(50% + 8 * var(--tk-space-6)) 0 / calc(16 * var(--tk-space-6)) calc(8 * var(--tk-space-6)),
+      var(--_dot-tile),
       radial-gradient(
-        circle at calc(12.5 * var(--tk-space-6)) calc(4.5 * var(--tk-space-6)),
+        circle at calc(12.5 * var(--_dot-step)) calc(4.5 * var(--_dot-step)),
         color-mix(in oklab, var(--tk-blue) 50%, var(--tk-bg)) 1.1px,
         transparent 1.6px
       )
-      calc(50% + 8 * var(--tk-space-6)) 0 / calc(16 * var(--tk-space-6)) calc(8 * var(--tk-space-6)),
+      var(--_dot-tile),
       radial-gradient(
         circle at 25% 25%,
         color-mix(in oklab, var(--tk-fg) 14%, var(--tk-bg)) 0.8px,
         transparent 1.25px
       )
-      calc(50% + var(--tk-space-6)) 0 / calc(2 * var(--tk-space-6)) calc(2 * var(--tk-space-6)),
+      calc(50% + var(--_dot-step)) 0 / calc(2 * var(--_dot-step)) calc(2 * var(--_dot-step)),
       radial-gradient(
         circle at 75% 75%,
         color-mix(in oklab, var(--tk-fg) 14%, var(--tk-bg)) 0.8px,
         transparent 1.25px
       )
-      calc(50% + var(--tk-space-6)) 0 / calc(2 * var(--tk-space-6)) calc(2 * var(--tk-space-6));
+      calc(50% + var(--_dot-step)) 0 / calc(2 * var(--_dot-step)) calc(2 * var(--_dot-step));
 
     --tk-code-bg: var(--tk-surface-raised);
     --tk-code-selection: color-mix(in oklab, var(--tk-accent) 24%, transparent);
