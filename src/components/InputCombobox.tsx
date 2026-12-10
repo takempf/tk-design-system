@@ -232,24 +232,30 @@ export function InputCombobox<V>(props: InputComboboxProps<V>) {
   const hasRows =
     creatable ||
     (shownGroups ? shownGroups.some((group) => group.items.length > 0) : shownItems.length > 0);
-  // Do not crack open an empty popup before the first search resolves.
-  const ready = popup.open || !loading || hasRows || Boolean(status);
-  const open = requestedOpen && !disabled && (browsing || typed.length >= minQueryLength) && ready;
-
   const { setOpen: setShown } = popup;
+  // What the suggestions were last asked to do. They do it a frame later.
   const wanted = useRef(false);
+  // Do not crack open an empty popup before the first search resolves. Once the
+  // popup has been asked to open, it stays open: a search that starts in the
+  // frame before it appears must not close it again.
+  const ready = popup.open || wanted.current || !loading || hasRows || Boolean(status);
+  const open = requestedOpen && !disabled && (browsing || typed.length >= minQueryLength) && ready;
   useLayoutEffect(() => {
     if (wanted.current === open) return;
     wanted.current = open;
     setShown(open);
   }, [open, setShown]);
 
+  // The suggestions are folding away (see `onInputValueChange`).
+  const unmounting = useRef(false);
   useEffect(() => {
     if (!popup.open) {
       highlighted.current = undefined;
       setBrowsing(false);
       // This editable variant leaves focus in the field and has no exit delay.
+      unmounting.current = true;
       actions.current?.unmount();
+      unmounting.current = false;
     }
   }, [popup.open]);
 
@@ -380,6 +386,14 @@ export function InputCombobox<V>(props: InputComboboxProps<V>) {
           if (multiple && details.reason === 'input-clear') {
             details.cancel();
             if (details.isItemPress) pendingClear.current = details;
+            return;
+          }
+          // Folding away, single suggestions put the selection's label back in
+          // the field (or empty it). That is right when they are dismissed, but
+          // not when they close and the person is still typing, for example
+          // after deleting below `minQueryLength`: what they typed stays.
+          if (!multiple && unmounting.current && requestedOpen) {
+            details.cancel();
             return;
           }
           if (details.reason === 'input-change') setBrowsing(false);
