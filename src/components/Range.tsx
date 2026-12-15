@@ -1,8 +1,9 @@
 import { Meter as BaseMeter } from '@base-ui/react/meter';
 import { Progress as BaseProgress } from '@base-ui/react/progress';
 import { Slider as BaseSlider } from '@base-ui/react/slider';
-import type { ComponentProps, ReactNode } from 'react';
-import { withBase } from '../utils';
+import { type ComponentProps, type ReactNode, useMemo } from 'react';
+import { mergeRefs, withBase } from '../utils';
+import { useTouchScrollGuard } from './touchScrollGuard';
 
 export type SliderProps = ComponentProps<typeof BaseSlider.Root> & {
   readonly label?: ReactNode;
@@ -10,12 +11,23 @@ export type SliderProps = ComponentProps<typeof BaseSlider.Root> & {
   readonly showValue?: boolean;
 };
 
-/** One or more thumbs along a track. Pass an array value for a range. */
-export function Slider({ label, showValue = Boolean(label), className, ...props }: SliderProps) {
+/**
+ * One or more thumbs along a track. Pass an array value for a range. On a touchscreen
+ * it waits until the finger moves along the track, so a scroll that starts on it scrolls.
+ */
+export function Slider({
+  label,
+  showValue = Boolean(label),
+  className,
+  ref,
+  ...props
+}: SliderProps) {
   const initial = props.value ?? props.defaultValue;
   const thumbs = Array.isArray(initial) ? initial.length : 1;
+  const guard = useTouchScrollGuard<HTMLDivElement>(props.orientation === 'vertical' ? 'y' : 'x');
+  const rootRef = useMemo(() => mergeRefs(ref, guard), [ref, guard]);
   return (
-    <BaseSlider.Root {...props} className={withBase('tk-slider', className)}>
+    <BaseSlider.Root {...props} ref={rootRef} className={withBase('tk-slider', className)}>
       {(label || showValue) && (
         <div className="tk-range-header">
           {label && <BaseSlider.Label className="tk-range-label">{label}</BaseSlider.Label>}

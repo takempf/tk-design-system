@@ -317,6 +317,14 @@ own section list is one.
   `--tk-image-dither-pixel` and `--tk-image-dither-bayer` (the scenery's, by default),
   `--tk-image-sweep-ink` and `--tk-image-preview-blur`.
 
+`Slider` waits on a touchscreen. A touch reaches it only once the finger moves along the
+track, or lifts as a tap, so a scroll that starts on a slider scrolls the page. A touch
+that lands while the page is still flinging only stops the fling. Mouse and pen are
+unchanged. `useTouchScrollGuard(axis)` gives any other control that starts on
+`pointerdown` the same rule: put its ref on the control or a parent, and let the browser
+pan across the axis in CSS (`touch-action: pan-y` for `'x'`). `guardTouchScroll(element,
+axis)` does the same without React.
+
 ## Code
 
 ```tsx

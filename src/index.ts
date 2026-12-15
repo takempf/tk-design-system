@@ -104,6 +104,11 @@ export {
   type ToggleProps,
 } from './components/ToggleGroup';
 export {
+  guardTouchScroll,
+  type TouchScrollAxis,
+  useTouchScrollGuard,
+} from './components/touchScrollGuard';
+export {
   animalNames,
   Icon,
   type IconName,

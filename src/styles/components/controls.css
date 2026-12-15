@@ -636,8 +636,13 @@
     align-items: center;
     width: 100%;
     padding-block: var(--tk-space-3);
-    touch-action: none;
+    /* Slider's touch guard decides between a drag and a scroll, so the page may pan across. */
+    touch-action: pan-y;
     cursor: pointer;
+
+    &[data-orientation='vertical'] {
+      touch-action: pan-x;
+    }
 
     &[data-disabled] {
       opacity: 0.4;
